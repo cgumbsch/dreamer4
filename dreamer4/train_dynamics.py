@@ -630,7 +630,7 @@ def train(args):
             frames_dir=args.frame_dirs,
             seq_len=args.seq_len,
             img_size=128,
-            action_dim=16,
+            action_dim=args.action_dim,
             tasks_json=args.tasks_json,
             tasks=tasks,
             verbose=is_rank0(),
@@ -715,6 +715,7 @@ def train(args):
         attn_softcap=args.attn_softcap,
         pos_offset_max=args.pos_offset_max,
         rope=args.rope,
+        action_dim=args.action_dim,
     ).to(device)
 
     if is_rank0():
@@ -1048,6 +1049,7 @@ if __name__ == "__main__":
 
     # actions
     p.add_argument("--use_actions", action="store_true")
+    p.add_argument("--action_dim", type=int, default=16)
 
     # optim
     p.add_argument("--lr", type=float, default=1e-4)

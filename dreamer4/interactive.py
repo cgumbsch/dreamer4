@@ -344,6 +344,7 @@ def load_dynamics_from_ckpt(
         time_every=time_every,
         space_mode=space_mode,
         scale_pos_embeds=scale_pos_embeds,
+        action_dim=int(a.get("action_dim", 16)),
     ).to(device)
     dyn.load_state_dict(_get_state_dict(ckpt), strict=True)
     dyn.eval()
